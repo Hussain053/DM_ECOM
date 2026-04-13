@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <meta name="description" content="Luxury perfume brand offering long-lasting fragrances. Buy premium perfumes online at best prices.">
+    <meta name="keywords" content="perfume, luxury perfume, fragrance, buy perfume online, best perfume for mens, best perfumes for womens">
+
+    <title>Elegance Perfumes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f9f9f9;
+        }
+
+        header {
+            background: linear-gradient(to right, #000, #333);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        header h1 {
+            font-size: 40px;
+        }
+
+        section {
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* SEARCH */
+        .controls {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .controls input, .controls select {
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            margin: 5px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .price {
+            color: #b38b59;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: black;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Elegance Perfumes</h1>
+    <p>Luxury Fragrances That Define You</p>
+</header>
+
+<section>
+
+    <!-- SEARCH + FILTER -->
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search perfumes...">
+
+        <select id="priceFilter">
+            <option value="all">All Prices</option>
+            <option value="low">Below $80</option>
+            <option value="mid">$80 - $95</option>
+            <option value="high">Above $95</option>
+        </select>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="products">
+
+        <div class="product-card" data-price="79.99">
+            <img src="https://lafrenchperfumes.com/cdn/shop/files/1_1840a56e-33fa-4c50-93d9-cf06b82535de.jpg">
+            <h3>French Essence</h3>
+            <p class="price">$79.99</p>
+            <a href="#" class="btn">Buy Now</a>
+        </div>
+
+        <div class="product-card" data-price="99.99">
+            <img src="https://m.media-amazon.com/images/I/81G2jaE5hrL._AC_UF1000,1000_QL80_.jpg">
+            <h3>Victor Arc</h3>
+            <p class="price">$99.99</p>
+            <a href="#" class="btn">Buy Now</a>
+        </div>
+
+        <div class="product-card" data-price="69.99">
+            <img src="https://paragfragrances.in/cdn/shop/files/13_2930a88c-1bc2-42b5-8cac-485f4046cb27.jpg">
+            <h3>The Royale</h3>
+            <p class="price">$69.99</p>
+            <a href="#" class="btn">Buy Now</a>
+        </div>
+
+        <div class="product-card" data-price="79.99">
+            <img src="https://beautifulstore.in/wp-content/uploads/2024/07/618j6Bpgd1L._SY450_.jpg">
+            <h3>Bella Vita</h3>
+            <p class="price">$79.99</p>
+            <a href="#" class="btn">Buy Now</a>
+        </div>
+
+        <div class="product-card" data-price="69.99">
+            <img src="https://www.ogbeauty.in/cdn/shop/files/OGPerfume_Pristine_1.jpg">
+            <h3>Pristine</h3>
+            <p class="price">$69.99</p>
+            <a href="#" class="btn">Buy Now</a>
+        </div>
+
+        <div class="product-card" data-price="99.99">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcT9xHsKy5bzJouxXyKQUzV6AwkCqDuqri35r8WuIy-OKWVg0wYiq1529einAoehzyVBrnug7Kcho9Go4RF7tsJLMowNDUcECovXOXJqS4EKtFMeVW0Pv8-aCg">
+            <h3>Luxure Oudh</h3>
+            <p class="price">$99.99</p>
+            <a href="#" class="btn">Buy Now</a>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Elegance Perfumes</p>
+</footer>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const priceFilter = document.getElementById("priceFilter");
+    const products = document.querySelectorAll(".product-card");
+
+    function filterProducts() {
+        const search = searchInput.value.toLowerCase();
+        const priceType = priceFilter.value;
+
+        products.forEach(product => {
+            const name = product.querySelector("h3").innerText.toLowerCase();
+            const price = parseFloat(product.dataset.price);
+
+            let matchSearch = name.includes(search);
+            let matchPrice = false;
+
+            if (priceType === "all") matchPrice = true;
+            else if (priceType === "low") matchPrice = price < 80;
+            else if (priceType === "mid") matchPrice = price >= 80 && price <= 95;
+            else if (priceType === "high") matchPrice = price > 95;
+
+            if (matchSearch && matchPrice) {
+                product.style.display = "block";
+            } else {
+                product.style.display = "none";
+            }
+        });
+    }
+
+    searchInput.addEventListener("keyup", filterProducts);
+    priceFilter.addEventListener("change", filterProducts);
+</script>
+
+</body>
+</html>
